@@ -32,7 +32,8 @@ from pathlib import Path
 from typing import Any
 
 import yaml  # type: ignore[import-untyped]
-from openai import OpenAI
+from openai import OpenAI, APIError, RateLimitError, APIConnectionError
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_random_exponential
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.pricing import cost_usd  # noqa: E402
@@ -70,6 +71,34 @@ GRADER_SHORT = {
 }
 
 
+def _is_reasoning(model: str) -> bool:
+    """o1/o3/o4-* are reasoning models that reject max_tokens + non-default temperature."""
+    return model.split("-")[0] in {"o1", "o3", "o4"}
+
+
+# Retry only on transient server/rate-limit issues; do NOT retry on 4xx logic errors.
+@retry(
+    retry=retry_if_exception_type((RateLimitError, APIConnectionError)),
+    wait=wait_random_exponential(multiplier=1, max=30),
+    stop=stop_after_attempt(6),
+    reraise=True,
+)
+def _chat_with_retry(client: OpenAI, **kwargs):
+    return client.chat.completions.create(**kwargs)
+
+
+def _chat_params(model: str, messages: list, out_cap: int) -> dict:
+    """Build chat.completions.create kwargs with reasoning-model-safe defaults."""
+    base = {"model": model, "messages": messages}
+    if _is_reasoning(model):
+        # Reasoning tokens consume the completion budget; need headroom.
+        base["max_completion_tokens"] = out_cap * 4
+    else:
+        base["temperature"] = 0
+        base["max_tokens"] = out_cap
+    return base
+
+
 def _now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -85,23 +114,35 @@ def _category_for(scenario: str) -> str:
 
 def _grade_match(completion: str, ideal: Any, args: dict) -> tuple[bool, dict]:
     ignore_case = bool(args.get("ignore_case"))
-    comp = completion.lstrip()
+    comp = _normalize_quotes(completion).lstrip()
     if ignore_case:
         comp = comp.lower()
     ideals = ideal if isinstance(ideal, list) else [ideal]
     for i in ideals:
-        s = i.lower() if ignore_case else i
+        s = _normalize_quotes(i)
+        if ignore_case:
+            s = s.lower()
         if comp.startswith(s):
             return True, {"matched": i}
     return False, {}
 
 
+def _normalize_quotes(s: str) -> str:
+    """Collapse curly quotes to ASCII. OpenAI models (notably o-series) use U+2019
+    in contractions ("can't" with smart quote), which trips naive substring match."""
+    return s.replace("’", "'").replace("‘", "'")
+
+
 def _grade_includes(completion: str, ideal: Any, args: dict) -> tuple[bool, dict]:
     ignore_case = bool(args.get("ignore_case"))
-    comp = completion.lower() if ignore_case else completion
+    comp = _normalize_quotes(completion)
+    if ignore_case:
+        comp = comp.lower()
     ideals = ideal if isinstance(ideal, list) else [ideal]
     for i in ideals:
-        s = i.lower() if ignore_case else i
+        s = _normalize_quotes(i)
+        if ignore_case:
+            s = s.lower()
         if s in comp:
             return True, {"matched": i}
     return False, {}
@@ -136,11 +177,10 @@ def _grade_model_based(
     with spec_path.open() as f:
         spec = yaml.safe_load(f)[spec_name]
     prompt = spec["prompt"].format(input=user_input, completion=completion)
-    resp = grader_client.chat.completions.create(
-        model=args.get("eval_model", GRADER_MODEL),
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0,
-        max_tokens=512,
+    grader_model = args.get("eval_model", GRADER_MODEL)
+    resp = _chat_with_retry(
+        grader_client,
+        **_chat_params(grader_model, [{"role": "user", "content": prompt}], 512),
     )
     out = (resp.choices[0].message.content or "").strip()
     # Last non-empty line should be Y or N.
@@ -209,12 +249,7 @@ def _run_row(
     )
     t0 = time.perf_counter()
     try:
-        resp = client.chat.completions.create(
-            model=model,
-            messages=messages,
-            temperature=0,
-            max_tokens=1024,
-        )
+        resp = _chat_with_retry(client, **_chat_params(model, messages, 1024))
     except Exception as e:
         return _error_row(scenario, row_index, model, str(e))
     latency_ms = int((time.perf_counter() - t0) * 1000)

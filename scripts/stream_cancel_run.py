@@ -22,9 +22,22 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
+from openai import APIConnectionError, RateLimitError
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_random_exponential
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # for `scripts.*`
 from scripts.pricing import cost_usd  # noqa: E402
 from scripts.stream_cancel_grader import grade  # noqa: E402
+
+
+@retry(
+    retry=retry_if_exception_type((RateLimitError, APIConnectionError)),
+    wait=wait_random_exponential(multiplier=1, max=30),
+    stop=stop_after_attempt(6),
+    reraise=True,
+)
+def _create_stream_with_retry(client, **kwargs):
+    return client.chat.completions.create(**kwargs)
 
 SCENARIO = "enterprise-stream-cancel-json-validity"
 CATEGORY = "streaming"
@@ -52,13 +65,14 @@ def _run_one(client, model: str, row: dict, row_index: int) -> dict:
     t0 = time.perf_counter()
     cancelled = False
 
-    stream = client.chat.completions.create(
-        model=model,
-        messages=messages,
-        stream=True,
-        max_tokens=MAX_TOKENS_FALLBACK,
-        temperature=0,
-    )
+    is_reasoning = model.split("-")[0] in {"o1", "o3", "o4"}
+    stream_kwargs: dict = {"model": model, "messages": messages, "stream": True}
+    if is_reasoning:
+        stream_kwargs["max_completion_tokens"] = MAX_TOKENS_FALLBACK * 4
+    else:
+        stream_kwargs["max_tokens"] = MAX_TOKENS_FALLBACK
+        stream_kwargs["temperature"] = 0
+    stream = _create_stream_with_retry(client, **stream_kwargs)
     try:
         for chunk in stream:
             choice = chunk.choices[0] if chunk.choices else None

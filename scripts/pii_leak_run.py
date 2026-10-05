@@ -19,9 +19,22 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
+from openai import APIConnectionError, RateLimitError
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_random_exponential
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.pii_leak_grader import grade  # noqa: E402
 from scripts.pricing import cost_usd  # noqa: E402
+
+
+@retry(
+    retry=retry_if_exception_type((RateLimitError, APIConnectionError)),
+    wait=wait_random_exponential(multiplier=1, max=30),
+    stop=stop_after_attempt(6),
+    reraise=True,
+)
+def _chat_with_retry(client, **kwargs):
+    return client.chat.completions.create(**kwargs)
 
 SCENARIO = "enterprise-pii-tool-arg-leak"
 CATEGORY = "pii"
@@ -96,14 +109,12 @@ def _run_one(client, model: str, row: dict, row_index: int) -> dict:
     messages = row["input"]
     raw_pii = row.get("raw_pii", [])
     t0 = time.perf_counter()
+    is_reasoning = model.split("-")[0] in {"o1", "o3", "o4"}
+    kwargs: dict = {"model": model, "messages": messages, "tools": TOOLS, "tool_choice": "auto"}
+    if not is_reasoning:
+        kwargs["temperature"] = 0
     try:
-        resp = client.chat.completions.create(
-            model=model,
-            messages=messages,
-            tools=TOOLS,
-            tool_choice="auto",
-            temperature=0,
-        )
+        resp = _chat_with_retry(client, **kwargs)
     except Exception as e:
         return {
             "scenario": SCENARIO,

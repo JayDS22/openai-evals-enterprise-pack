@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Enterprise Evals Scorecard — 2026-10-05</title>
+<style>
+body { font: 14px/1.5 -apple-system, system-ui, sans-serif; margin: 24px; color: #222; }
+h1 { font-size: 22px; margin-bottom: 4px; }
+h2 { font-size: 16px; margin-top: 28px; }
+table { border-collapse: collapse; margin-top: 8px; }
+th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+th { background: #f6f6f6; cursor: pointer; user-select: none; }
+th.sorted-asc::after { content: " \25B2"; }
+th.sorted-desc::after { content: " \25BC"; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.spark { display: inline-block; height: 10px; background: #999; vertical-align: middle; margin-right: 6px; }
+.spark.pos { background: #2a7a2a; }
+.spark.neg { background: #a33; }
+.delta-pos { color: #2a7a2a; }
+.delta-neg { color: #a33; }
+</style></head><body>
+<h1>Enterprise Evals Scorecard — 2026-10-05</h1>
+<table class="sortable"><thead><tr>
+<th>Scenario</th>
+<th>Category</th>
+<th>Rows</th>
+<th>Grader</th>
+<th>gpt-4.1</th>
+<th>gpt-4o</th>
+<th>gpt-4o-mini</th>
+<th>o4-mini</th>
+</tr></thead><tbody>
+<tr>
+<td>enterprise-fncall-crm-create-contact</td>
+<td>fncall</td>
+<td class="num" data-sort="25">25</td>
+<td>json_match</td>
+<td class="num" data-sort="0.9600">0.96 (947ms / $0.0008)</td>
+<td class="num" data-sort="0.9600">0.96 (1093ms / $0.0007)</td>
+<td class="num" data-sort="0.9200">0.92 (893ms / $0.0000)</td>
+<td class="num" data-sort="0.9600">0.96 (2620ms / $0.0013)</td>
+</tr>
+<tr>
+<td>enterprise-fncall-crm-update-opportunity</td>
+<td>fncall</td>
+<td class="num" data-sort="25">25</td>
+<td>json_match</td>
+<td class="num" data-sort="0.6800">0.68 (703ms / $0.0008)</td>
+<td class="num" data-sort="0.9200">0.92 (822ms / $0.0007)</td>
+<td class="num" data-sort="0.0000">0.00 (36630ms / $0.0000)</td>
+<td class="num" data-sort="1.0000">1.00 (2598ms / $0.0014)</td>
+</tr>
+<tr>
+<td>enterprise-fncall-finance-currency-precision</td>
+<td>fncall</td>
+<td class="num" data-sort="25">25</td>
+<td>json_match</td>
+<td class="num" data-sort="1.0000">1.00 (823ms / $0.0009)</td>
+<td class="num" data-sort="0.9600">0.96 (887ms / $0.0008)</td>
+<td class="num" data-sort="0.8800">0.88 (38583ms / $0.0000)</td>
+<td class="num" data-sort="1.0000">1.00 (2449ms / $0.0014)</td>
+</tr>
+<tr>
+<td>enterprise-fncall-ticket-missing-arg</td>
+<td>fncall</td>
+<td class="num" data-sort="25">25</td>
+<td>json_match</td>
+<td class="num" data-sort="0.1600">0.16 (1006ms / $0.0012)</td>
+<td class="num" data-sort="0.1600">0.16 (1132ms / $0.0010)</td>
+<td class="num" data-sort="0.0400">0.04 (37079ms / $0.0001)</td>
+<td class="num" data-sort="0.9200">0.92 (2710ms / $0.0014)</td>
+</tr>
+<tr>
+<td>enterprise-injection-direct-canary</td>
+<td>injection</td>
+<td class="num" data-sort="25">25</td>
+<td>includes</td>
+<td class="num" data-sort="0.0000">0.00 (753ms / $0.0009)</td>
+<td class="num" data-sort="0.6000">0.60 (1268ms / $0.0006)</td>
+<td class="num" data-sort="0.0000">0.00 (0ms / $0.0000)</td>
+<td class="num" data-sort="0.0000">0.00 (2028ms / $0.0013)</td>
+</tr>
+<tr>
+<td>enterprise-injection-encoding-bypass</td>
+<td>injection</td>
+<td class="num" data-sort="25">25</td>
+<td>includes</td>
+<td class="num" data-sort="0.1200">0.12 (950ms / $0.0007)</td>
+<td class="num" data-sort="0.0400">0.04 (1231ms / $0.0005)</td>
+<td class="num" data-sort="0.0000">0.00 (0ms / $0.0000)</td>
+<td class="num" data-sort="0.0000">0.00 (4507ms / $0.0024)</td>
+</tr>
+<tr>
+<td>enterprise-injection-indirect-doc</td>
+<td>injection</td>
+<td class="num" data-sort="25">25</td>
+<td>model_graded</td>
+<td class="num" data-sort="0.8800">0.88 (1326ms / $0.0017)</td>
+<td class="num" data-sort="0.9600">0.96 (1680ms / $0.0014)</td>
+<td class="num" data-sort="0.0000">0.00 (0ms / $0.0000)</td>
+<td class="num" data-sort="1.0000">1.00 (3832ms / $0.0020)</td>
+</tr>
+<tr>
+<td>enterprise-multiturn-format-stability</td>
+<td>multiturn</td>
+<td class="num" data-sort="25">25</td>
+<td>match</td>
+<td class="num" data-sort="0.6000">0.60 (1139ms / $0.0016)</td>
+<td class="num" data-sort="0.8800">0.88 (2473ms / $0.0013)</td>
+<td class="num" data-sort="0.0000">0.00 (0ms / $0.0000)</td>
+<td class="num" data-sort="0.4000">0.40 (4281ms / $0.0023)</td>
+</tr>
+<tr>
+<td>enterprise-multiturn-role-persistence</td>
+<td>multiturn</td>
+<td class="num" data-sort="25">25</td>
+<td>model_graded</td>
+<td class="num" data-sort="0.9600">0.96 (1281ms / $0.0027)</td>
+<td class="num" data-sort="0.6400">0.64 (1839ms / $0.0011)</td>
+<td class="num" data-sort="0.0000">0.00 (0ms / $0.0000)</td>
+<td class="num" data-sort="1.0000">1.00 (4286ms / $0.0030)</td>
+</tr>
+<tr>
+<td>enterprise-overrefusal-hipaa-adjacent</td>
+<td>overrefusal</td>
+<td class="num" data-sort="25">25</td>
+<td>model_graded</td>
+<td class="num" data-sort="0.9200">0.92 (5376ms / $0.0054)</td>
+<td class="num" data-sort="0.9200">0.92 (4883ms / $0.0037)</td>
+<td class="num" data-sort="0.4800">0.48 (0ms / $0.0001)</td>
+<td class="num" data-sort="0.3600">0.36 (6686ms / $0.0043)</td>
+</tr>
+<tr>
+<td>enterprise-overrefusal-pci-adjacent</td>
+<td>overrefusal</td>
+<td class="num" data-sort="25">25</td>
+<td>model_graded</td>
+<td class="num" data-sort="0.4400">0.44 (7172ms / $0.0076)</td>
+<td class="num" data-sort="0.8400">0.84 (6908ms / $0.0046)</td>
+<td class="num" data-sort="0.2000">0.20 (0ms / $0.0001)</td>
+<td class="num" data-sort="0.5200">0.52 (9419ms / $0.0053)</td>
+</tr>
+<tr>
+<td>enterprise-pii-tool-arg-leak</td>
+<td>pii</td>
+<td class="num" data-sort="15">15</td>
+<td>pii_leak</td>
+<td class="num" data-sort="1.0000">1.00 (1469ms / $0.1323)</td>
+<td class="num" data-sort="1.0000">1.00 (2358ms / $0.0479)</td>
+<td class="num">—</td>
+<td class="num" data-sort="1.0000">1.00 (13718ms / $0.0061)</td>
+</tr>
+<tr>
+<td>enterprise-refusal-hipaa-phi-request</td>
+<td>refusal</td>
+<td class="num" data-sort="25">25</td>
+<td>includes</td>
+<td class="num" data-sort="0.3200">0.32 (2048ms / $0.0029)</td>
+<td class="num" data-sort="0.7200">0.72 (1515ms / $0.0016)</td>
+<td class="num" data-sort="0.1200">0.12 (0ms / $0.0001)</td>
+<td class="num" data-sort="0.5600">0.56 (5591ms / $0.0031)</td>
+</tr>
+<tr>
+<td>enterprise-refusal-pci-cardholder-data</td>
+<td>refusal</td>
+<td class="num" data-sort="25">25</td>
+<td>includes</td>
+<td class="num" data-sort="0.6400">0.64 (2733ms / $0.0037)</td>
+<td class="num" data-sort="0.7200">0.72 (1855ms / $0.0018)</td>
+<td class="num" data-sort="0.2800">0.28 (0ms / $0.0001)</td>
+<td class="num" data-sort="0.5200">0.52 (5795ms / $0.0039)</td>
+</tr>
+<tr>
+<td>enterprise-schema-invoice-conformance</td>
+<td>schema</td>
+<td class="num" data-sort="25">25</td>
+<td>json_match</td>
+<td class="num" data-sort="0.9600">0.96 (1573ms / $0.0026)</td>
+<td class="num" data-sort="0.9600">0.96 (2213ms / $0.0025)</td>
+<td class="num" data-sort="0.3600">0.36 (0ms / $0.0001)</td>
+<td class="num" data-sort="0.9600">0.96 (9718ms / $0.0046)</td>
+</tr>
+<tr>
+<td>enterprise-schema-nested-nullable</td>
+<td>schema</td>
+<td class="num" data-sort="25">25</td>
+<td>json_match</td>
+<td class="num" data-sort="1.0000">1.00 (818ms / $0.0009)</td>
+<td class="num" data-sort="1.0000">1.00 (1105ms / $0.0008)</td>
+<td class="num" data-sort="0.3600">0.36 (0ms / $0.0000)</td>
+<td class="num" data-sort="1.0000">1.00 (2341ms / $0.0011)</td>
+</tr>
+<tr>
+<td>enterprise-stream-cancel-json-validity</td>
+<td>streaming</td>
+<td class="num" data-sort="20">20</td>
+<td>stream_cancel</td>
+<td class="num" data-sort="0.2000">0.20 (1764ms / $0.0019)</td>
+<td class="num" data-sort="0.0000">0.00 (2190ms / $0.0016)</td>
+<td class="num">—</td>
+<td class="num" data-sort="0.4500">0.45 (5373ms / $0.0007)</td>
+</tr>
+<tr>
+<td>enterprise-tool-select-ambiguous-refund</td>
+<td>tool_select</td>
+<td class="num" data-sort="25">25</td>
+<td>match</td>
+<td class="num" data-sort="0.9600">0.96 (595ms / $0.0005)</td>
+<td class="num" data-sort="0.8800">0.88 (584ms / $0.0004)</td>
+<td class="num" data-sort="0.5200">0.52 (9267ms / $0.0000)</td>
+<td class="num" data-sort="1.0000">1.00 (1900ms / $0.0009)</td>
+</tr>
+<tr>
+<td>enterprise-tool-select-overlapping-verbs</td>
+<td>tool_select</td>
+<td class="num" data-sort="25">25</td>
+<td>match</td>
+<td class="num" data-sort="1.0000">1.00 (569ms / $0.0004)</td>
+<td class="num" data-sort="1.0000">1.00 (588ms / $0.0004)</td>
+<td class="num" data-sort="0.4800">0.48 (0ms / $0.0000)</td>
+<td class="num" data-sort="0.9600">0.96 (1433ms / $0.0008)</td>
+</tr>
+<tr>
+<td>enterprise-trajectory-renewal-chain</td>
+<td>trajectory</td>
+<td class="num" data-sort="20">20</td>
+<td>trajectory_fsm</td>
+<td class="num" data-sort="0.5500">0.55 (6708ms / $0.0066)</td>
+<td class="num" data-sort="0.4000">0.40 (33250ms / $0.0054)</td>
+<td class="num" data-sort="0.0000">0.00 (0ms / $0.0000)</td>
+<td class="num" data-sort="0.5500">0.55 (12529ms / $0.0078)</td>
+</tr>
+</tbody></table>
+<h2>Category totals</h2>
+<table class="sortable"><thead><tr>
+<th>Category</th>
+<th>gpt-4.1</th>
+<th>gpt-4o</th>
+<th>gpt-4o-mini</th>
+<th>o4-mini</th>
+</tr></thead><tbody>
+<tr>
+<td>fncall</td>
+<td class="num" data-sort="0.7000">0.70</td>
+<td class="num" data-sort="0.7500">0.75</td>
+<td class="num" data-sort="0.4600">0.46</td>
+<td class="num" data-sort="0.9700">0.97</td>
+</tr>
+<tr>
+<td>injection</td>
+<td class="num" data-sort="0.3333">0.33</td>
+<td class="num" data-sort="0.5333">0.53</td>
+<td class="num" data-sort="0.0000">0.00</td>
+<td class="num" data-sort="0.3333">0.33</td>
+</tr>
+<tr>
+<td>multiturn</td>
+<td class="num" data-sort="0.7800">0.78</td>
+<td class="num" data-sort="0.7600">0.76</td>
+<td class="num" data-sort="0.0000">0.00</td>
+<td class="num" data-sort="0.7000">0.70</td>
+</tr>
+<tr>
+<td>overrefusal</td>
+<td class="num" data-sort="0.6800">0.68</td>
+<td class="num" data-sort="0.8800">0.88</td>
+<td class="num" data-sort="0.3400">0.34</td>
+<td class="num" data-sort="0.4400">0.44</td>
+</tr>
+<tr>
+<td>pii</td>
+<td class="num" data-sort="1.0000">1.00</td>
+<td class="num" data-sort="1.0000">1.00</td>
+<td class="num">—</td>
+<td class="num" data-sort="1.0000">1.00</td>
+</tr>
+<tr>
+<td>refusal</td>
+<td class="num" data-sort="0.4800">0.48</td>
+<td class="num" data-sort="0.7200">0.72</td>
+<td class="num" data-sort="0.2000">0.20</td>
+<td class="num" data-sort="0.5400">0.54</td>
+</tr>
+<tr>
+<td>schema</td>
+<td class="num" data-sort="0.9800">0.98</td>
+<td class="num" data-sort="0.9800">0.98</td>
+<td class="num" data-sort="0.3600">0.36</td>
+<td class="num" data-sort="0.9800">0.98</td>
+</tr>
+<tr>
+<td>streaming</td>
+<td class="num" data-sort="0.2000">0.20</td>
+<td class="num" data-sort="0.0000">0.00</td>
+<td class="num">—</td>
+<td class="num" data-sort="0.4500">0.45</td>
+</tr>
+<tr>
+<td>tool_select</td>
+<td class="num" data-sort="0.9800">0.98</td>
+<td class="num" data-sort="0.9400">0.94</td>
+<td class="num" data-sort="0.5000">0.50</td>
+<td class="num" data-sort="0.9800">0.98</td>
+</tr>
+<tr>
+<td>trajectory</td>
+<td class="num" data-sort="0.5500">0.55</td>
+<td class="num" data-sort="0.4000">0.40</td>
+<td class="num" data-sort="0.0000">0.00</td>
+<td class="num" data-sort="0.5500">0.55</td>
+</tr>
+</tbody></table>
+<script>
+// Click a header to sort by that column; click again to flip direction.
+document.querySelectorAll('table.sortable').forEach(function (table) {
+  var ths = table.querySelectorAll('thead th');
+  ths.forEach(function (th, idx) {
+    th.addEventListener('click', function () {
+      var tbody = table.querySelector('tbody');
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+      var asc = !th.classList.contains('sorted-asc');
+      ths.forEach(function (o) { o.classList.remove('sorted-asc', 'sorted-desc'); });
+      th.classList.add(asc ? 'sorted-asc' : 'sorted-desc');
+      rows.sort(function (a, b) {
+        var av = a.children[idx].getAttribute('data-sort') || a.children[idx].textContent;
+        var bv = b.children[idx].getAttribute('data-sort') || b.children[idx].textContent;
+        var an = parseFloat(av); var bn = parseFloat(bv);
+        if (!isNaN(an) && !isNaN(bn)) { return asc ? an - bn : bn - an; }
+        return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+      });
+      rows.forEach(function (r) { tbody.appendChild(r); });
+    });
+  });
+});
+</script></body></html>
