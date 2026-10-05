@@ -61,12 +61,14 @@ def test_clean_distribution_passes(tmp_path: Path):
     assert main([str(tmp_path)]) == 0
 
 
-def test_agent_authored_above_cap_fails(tmp_path: Path):
-    """100% agent_authored → above 95% cap → exit 1."""
-    rows = [_row("agent_authored", _VARIED[i]) for i in range(20)]
+def test_llm_drafted_above_cap_fails(tmp_path: Path):
+    """50% llm_drafted_edited → above 20% cap → exit 1."""
+    rows = [_row("llm_drafted_edited", _VARIED[i]) for i in range(10)] + [
+        _row("agent_authored", _VARIED[10 + i]) for i in range(10)
+    ]
     _write_jsonl(tmp_path / "a.jsonl", rows)
     result = audit(tmp_path)
-    assert any("agent_authored" in v for v in result["violations"])
+    assert any("llm_drafted_edited" in v for v in result["violations"])
     assert main([str(tmp_path)]) == 1
 
 

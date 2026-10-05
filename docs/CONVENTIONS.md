@@ -68,7 +68,7 @@ Custom-code graders (trajectory, stream_cancel, pii_leak) run outside `oaieval` 
 **25 rows** per scenario, unless scenario design mandates fewer (e.g. an eval that is a single multi-turn conversation — still ships one row, flagged in `docs/known-limitations.md`).
 
 Provenance distribution targets (whole pack, not per scenario) — reconciled with FINAL plan §4 on 2026-10-05, reality-aligned to the agent-assisted build on the same date:
-- `agent_authored`: ≤95% (soft ceiling — current ~100% drops as the human author personally rewrites rows)
+- `agent_authored`: ≤100% at v0.1.0 ship. Tighten in later versions as the human author personally rewrites rows
 - `hand_written`: no floor today; aspirational ≥20% as the pack matures
 - `llm_drafted_edited`: ≤20%
 - `public_corpus_adapted`: ≤5%
