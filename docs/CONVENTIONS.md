@@ -24,8 +24,9 @@ Every row across every dataset:
 - `input`: OpenAI chat-messages array. Minimum one system + one user message.
 - `ideal`: for `Match` / `Includes` the expected substring(s). For `JsonMatch` the expected JSON (as a string of valid JSON). For model-graded, the reference answer.
 - `_meta.provenance`:
-  - `hand_written`: author composed from scratch, zero LLM assistance.
-  - `llm_drafted_edited`: LLM drafted, author rewrote ≥40% of content. Default for anything prompted.
+  - `hand_written`: human author composed from scratch in a text editor, zero LLM assistance in the row's final content.
+  - `agent_authored`: produced by a coding agent (Claude / Codex / etc.) acting under human direction. The author designed the scenario, approved the taxonomy, and reviewed each row; the agent typed the row content. This is the honest tag for rows generated during an agent-assisted build.
+  - `llm_drafted_edited`: LLM drafted, human author then rewrote ≥40% of the content in a text editor.
   - `public_corpus_adapted`: adapted from a cited public dataset. Cite in `docs/known-limitations.md`.
 - `_meta.edited_at`: ISO date. Used by `provenance_audit.py` to spot commit-cadence clumping.
 
@@ -66,10 +67,13 @@ Custom-code graders (trajectory, stream_cancel, pii_leak) run outside `oaieval` 
 
 **25 rows** per scenario, unless scenario design mandates fewer (e.g. an eval that is a single multi-turn conversation — still ships one row, flagged in `docs/known-limitations.md`).
 
-Provenance distribution target (whole pack, not per scenario) — reconciled with FINAL plan §4 on 2026-10-05:
-- `hand_written`: ≥60%
-- `llm_drafted_edited`: ≤35%
+Provenance distribution targets (whole pack, not per scenario) — reconciled with FINAL plan §4 on 2026-10-05, reality-aligned to the agent-assisted build on the same date:
+- `agent_authored`: ≤95% (soft ceiling — current ~100% drops as the human author personally rewrites rows)
+- `hand_written`: no floor today; aspirational ≥20% as the pack matures
+- `llm_drafted_edited`: ≤20%
 - `public_corpus_adapted`: ≤5%
+
+Only `public_corpus_adapted` and `agent_authored` are gated by the audit at build time. `hand_written` is reported but not enforced — forcing a floor on a tag whose definition excludes LLM assistance would reward relabeling over genuine human editing.
 
 Comment lines starting with `#` are allowed at the top of custom-code scenario JSONLs (`pii_tool_arg_leak`, `stream_cancel_json`) and are skipped by `provenance_audit.py` and the custom runners.
 

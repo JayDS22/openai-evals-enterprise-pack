@@ -49,10 +49,10 @@ _VARIED = [
 
 
 def test_clean_distribution_passes(tmp_path: Path):
-    """60% hand, 35% llm, 5% public → all targets met under FINAL plan §4 → exit 0."""
+    """80% agent, 15% llm-edited, 5% public → all gated targets met → exit 0."""
     rows = (
-        [_row("hand_written", _VARIED[i]) for i in range(12)]
-        + [_row("llm_drafted_edited", _VARIED[12 + i]) for i in range(7)]
+        [_row("agent_authored", _VARIED[i]) for i in range(16)]
+        + [_row("llm_drafted_edited", _VARIED[16 + i]) for i in range(3)]
         + [_row("public_corpus_adapted", _VARIED[19])]
     )
     _write_jsonl(tmp_path / "a.jsonl", rows)
@@ -61,14 +61,12 @@ def test_clean_distribution_passes(tmp_path: Path):
     assert main([str(tmp_path)]) == 0
 
 
-def test_hand_written_below_target_fails(tmp_path: Path):
-    """10% hand → below 20% min → exit 1."""
-    rows = [_row("hand_written", _VARIED[i]) for i in range(2)] + [
-        _row("llm_drafted_edited", _VARIED[2 + i]) for i in range(18)
-    ]
+def test_agent_authored_above_cap_fails(tmp_path: Path):
+    """100% agent_authored → above 95% cap → exit 1."""
+    rows = [_row("agent_authored", _VARIED[i]) for i in range(20)]
     _write_jsonl(tmp_path / "a.jsonl", rows)
     result = audit(tmp_path)
-    assert any("hand_written" in v for v in result["violations"])
+    assert any("agent_authored" in v for v in result["violations"])
     assert main([str(tmp_path)]) == 1
 
 

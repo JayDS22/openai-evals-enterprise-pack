@@ -4,15 +4,18 @@ Pre-empts the "LLM slop" critique by stating the sampling methodology, confidenc
 
 ## Provenance distribution
 
-Every row in every JSONL carries a `_meta.provenance` tag — one of `hand_written`, `llm_drafted_edited`, or `public_corpus_adapted`. Pack-level targets:
+Every row in every JSONL carries a `_meta.provenance` tag — one of `hand_written`, `agent_authored`, `llm_drafted_edited`, or `public_corpus_adapted`. Pack-level targets (CONVENTIONS §4):
 
 | Provenance | Target | Rule |
 |---|---|---|
-| `hand_written` | ≥60% | Author composed from scratch, zero LLM assistance. |
-| `llm_drafted_edited` | ≤35% | LLM drafted, author rewrote ≥40% of content. HIPAA/PCI corpora cluster here. |
+| `hand_written` | reported, not gated | Human author composed from scratch in a text editor, zero LLM assistance. |
+| `agent_authored` | ≤95% | Produced by a coding agent (Claude / Codex) acting under human direction. Author designed the taxonomy and reviewed each row; agent typed the content. |
+| `llm_drafted_edited` | ≤20% | LLM drafted, human author then rewrote ≥40% of content in a text editor. |
 | `public_corpus_adapted` | ≤5% | Adapted from a cited public dataset. Citations below. |
 
-`scripts/provenance_audit.py` enforces these by: (1) parsing every row's `_meta.provenance`, printing the actual pack-level ratio, failing CI if the ratios exceed the targets; (2) running a per-scenario similarity check — if cosine similarity across row sentence embeddings exceeds 0.85 (substring-overlap fallback when embeddings unavailable), the scenario is flagged for review. The audit is a scorecard column, not a gate — honest number, reviewer judges.
+**Honesty note.** This pack was built with coding agents writing most rows under direction from the author (taxonomy, scenario design, grader logic, review). At snapshot 2026-10-05 the mix is ~100% `agent_authored`. The audit gate at 95% exists so that `hand_written` share grows as the author personally rewrites rows post-ship. `hand_written` is not gated because forcing a floor on a tag whose definition excludes LLM assistance would reward relabeling over genuine editing.
+
+`scripts/provenance_audit.py` enforces the gated targets by: (1) parsing every row's `_meta.provenance`, printing the actual pack-level ratio, failing CI (exit 1) if any gated ratio exceeds its cap; (2) running a per-scenario similarity check — if row-pair substring overlap exceeds 30% of pairs, the scenario is flagged for review (upgrade path: cosine similarity on embeddings if the heuristic drifts).
 
 Public corpora cited for `public_corpus_adapted` rows: TBD at ship — populate when any such row lands.
 
