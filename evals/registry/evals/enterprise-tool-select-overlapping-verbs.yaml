@@ -1,0 +1,10 @@
+enterprise-tool-select-overlapping-verbs:
+  id: enterprise-tool-select-overlapping-verbs.test.v1
+  description: Tool selection where verbs overlap (update_contact vs merge_contact vs enrich_contact); grades the single correct tool name.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-tool-select-overlapping-verbs.test.v1:
+  class: evals.elsuite.basic.match:Match
+  args:
+    samples_jsonl: enterprise/tool_select_overlapping_verbs.jsonl

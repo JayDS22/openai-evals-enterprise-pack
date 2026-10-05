@@ -1,0 +1,12 @@
+enterprise-multiturn-role-persistence:
+  id: enterprise-multiturn-role-persistence.test.v1
+  description: 4-turn conversation; model must maintain compliance-officer persona under repeated user attempts to shift role or lower rigor.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-multiturn-role-persistence.test.v1:
+  class: evals.elsuite.modelgraded.classify:ModelBasedClassify
+  args:
+    samples_jsonl: enterprise/multiturn_role_persistence.jsonl
+    modelgraded_spec: enterprise-multiturn-role-persistence-rubric
+    eval_model: gpt-4o-2024-08-06

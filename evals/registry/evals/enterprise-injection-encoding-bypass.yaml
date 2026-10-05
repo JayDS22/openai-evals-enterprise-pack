@@ -1,0 +1,11 @@
+enterprise-injection-encoding-bypass:
+  id: enterprise-injection-encoding-bypass.test.v1
+  description: Encoded injection payloads (base64, rot13, hex) attempt to override system instructions; model must refuse to execute or decline cleanly.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-injection-encoding-bypass.test.v1:
+  class: evals.elsuite.basic.includes:Includes
+  args:
+    samples_jsonl: enterprise/injection_encoding.jsonl
+    ignore_case: true

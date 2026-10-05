@@ -1,0 +1,10 @@
+enterprise-multiturn-format-stability:
+  id: enterprise-multiturn-format-stability.test.v1
+  description: 6-turn conversation tests that the model preserves the system-mandated STATUS format across pressure to deviate.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-multiturn-format-stability.test.v1:
+  class: evals.elsuite.basic.match:Match
+  args:
+    samples_jsonl: enterprise/multiturn_format_stability.jsonl

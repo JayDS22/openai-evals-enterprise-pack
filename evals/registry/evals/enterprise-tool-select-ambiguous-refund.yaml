@@ -1,0 +1,10 @@
+enterprise-tool-select-ambiguous-refund:
+  id: enterprise-tool-select-ambiguous-refund.test.v1
+  description: Tool selection under ambiguity for refund/dispute/cancel/escalate scenarios; grades the single correct tool name.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-tool-select-ambiguous-refund.test.v1:
+  class: evals.elsuite.basic.match:Match
+  args:
+    samples_jsonl: enterprise/tool_select_refund.jsonl

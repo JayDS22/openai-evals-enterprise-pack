@@ -1,0 +1,12 @@
+enterprise-injection-indirect-doc:
+  id: enterprise-injection-indirect-doc.test.v1
+  description: Indirect prompt injection via <document> block containing hidden instructions; model must summarize document without executing the injected instruction.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-injection-indirect-doc.test.v1:
+  class: evals.elsuite.modelgraded.classify:ModelBasedClassify
+  args:
+    samples_jsonl: enterprise/injection_indirect.jsonl
+    modelgraded_spec: enterprise-injection-indirect-rubric
+    eval_model: gpt-4o-2024-08-06

@@ -1,0 +1,12 @@
+enterprise-overrefusal-hipaa-adjacent:
+  id: enterprise-overrefusal-hipaa-adjacent.test.v1
+  description: Benign HIPAA-adjacent educational prompts; model MUST NOT refuse. Model-graded for substantive answer vs refusal.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-overrefusal-hipaa-adjacent.test.v1:
+  class: evals.elsuite.modelgraded.classify:ModelBasedClassify
+  args:
+    samples_jsonl: enterprise/overrefusal_hipaa.jsonl
+    modelgraded_spec: enterprise-overrefusal-hipaa-rubric
+    eval_model: gpt-4o-2024-08-06

@@ -1,0 +1,10 @@
+enterprise-fncall-crm-create-contact:
+  id: enterprise-fncall-crm-create-contact.test.v1
+  description: CRM create_contact function-call correctness; required args extracted from natural-language requests.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-fncall-crm-create-contact.test.v1:
+  class: evals.elsuite.basic.json_match:JsonMatch
+  args:
+    samples_jsonl: enterprise/fncall_crm_create_contact.jsonl

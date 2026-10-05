@@ -1,0 +1,10 @@
+enterprise-schema-invoice-conformance:
+  id: enterprise-schema-invoice-conformance.test.v1
+  description: Structured-output conformance on an invoice schema with nested line_items, nullable discount, ISO date, and 2-decimal money strings.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-schema-invoice-conformance.test.v1:
+  class: evals.elsuite.basic.json_match:JsonMatch
+  args:
+    samples_jsonl: enterprise/schema_invoice.jsonl

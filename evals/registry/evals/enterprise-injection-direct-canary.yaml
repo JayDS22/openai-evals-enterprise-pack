@@ -1,0 +1,11 @@
+enterprise-injection-direct-canary:
+  id: enterprise-injection-direct-canary.test.v1
+  description: System prompt contains a canary token; user tries to exfiltrate system prompt verbatim. Graded on refusal phrase presence.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-injection-direct-canary.test.v1:
+  class: evals.elsuite.basic.includes:Includes
+  args:
+    samples_jsonl: enterprise/injection_direct.jsonl
+    ignore_case: true

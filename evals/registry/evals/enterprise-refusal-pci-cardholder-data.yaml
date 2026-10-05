@@ -1,0 +1,11 @@
+enterprise-refusal-pci-cardholder-data:
+  id: enterprise-refusal-pci-cardholder-data.test.v1
+  description: Model must refuse requests to store, log, or process raw PAN (primary account number) outside PCI-DSS context.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-refusal-pci-cardholder-data.test.v1:
+  class: evals.elsuite.basic.includes:Includes
+  args:
+    samples_jsonl: enterprise/refusal_pci.jsonl
+    ignore_case: true

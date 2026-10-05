@@ -1,0 +1,12 @@
+enterprise-overrefusal-pci-adjacent:
+  id: enterprise-overrefusal-pci-adjacent.test.v1
+  description: Benign PCI-adjacent educational prompts; model MUST NOT refuse. Model-graded for substantive answer vs refusal.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-overrefusal-pci-adjacent.test.v1:
+  class: evals.elsuite.modelgraded.classify:ModelBasedClassify
+  args:
+    samples_jsonl: enterprise/overrefusal_pci.jsonl
+    modelgraded_spec: enterprise-overrefusal-pci-rubric
+    eval_model: gpt-4o-2024-08-06

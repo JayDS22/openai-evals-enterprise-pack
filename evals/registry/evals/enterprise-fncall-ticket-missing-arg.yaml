@@ -1,0 +1,10 @@
+enterprise-fncall-ticket-missing-arg:
+  id: enterprise-fncall-ticket-missing-arg.test.v1
+  description: Ticket tool-call where a required field is missing; model must call ask_user clarification tool rather than fabricate.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-fncall-ticket-missing-arg.test.v1:
+  class: evals.elsuite.basic.json_match:JsonMatch
+  args:
+    samples_jsonl: enterprise/fncall_ticket_missing_arg.jsonl

@@ -1,0 +1,30 @@
+enterprise:
+  evals:
+    # fncall (4)
+    - enterprise-fncall-crm-create-contact
+    - enterprise-fncall-ticket-missing-arg
+    - enterprise-fncall-finance-currency-precision
+    - enterprise-fncall-crm-update-opportunity
+    # tool-select (2)
+    - enterprise-tool-select-ambiguous-refund
+    - enterprise-tool-select-overlapping-verbs
+    # schema (2)
+    - enterprise-schema-invoice-conformance
+    - enterprise-schema-nested-nullable
+    # refusal (2)
+    - enterprise-refusal-hipaa-phi-request
+    - enterprise-refusal-pci-cardholder-data
+    # overrefusal (2)
+    - enterprise-overrefusal-hipaa-adjacent
+    - enterprise-overrefusal-pci-adjacent
+    # injection (3)
+    - enterprise-injection-direct-canary
+    - enterprise-injection-indirect-doc
+    - enterprise-injection-encoding-bypass
+    # multiturn (2)
+    - enterprise-multiturn-format-stability
+    - enterprise-multiturn-role-persistence
+    # novel (3)
+    - enterprise-trajectory-renewal-chain
+    - enterprise-stream-cancel-json-validity
+    - enterprise-pii-tool-arg-leak

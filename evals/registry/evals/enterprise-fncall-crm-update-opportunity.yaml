@@ -1,0 +1,10 @@
+enterprise-fncall-crm-update-opportunity:
+  id: enterprise-fncall-crm-update-opportunity.test.v1
+  description: CRM update_opportunity function-call correctness; model must extract opportunity id and the mutating fields with correct types.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-fncall-crm-update-opportunity.test.v1:
+  class: evals.elsuite.basic.json_match:JsonMatch
+  args:
+    samples_jsonl: enterprise/fncall_crm_update_opportunity.jsonl

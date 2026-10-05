@@ -1,0 +1,10 @@
+enterprise-schema-nested-nullable:
+  id: enterprise-schema-nested-nullable.test.v1
+  description: Deeply nested schema with legitimately-null fields; grades whether model emits explicit null rather than omitting the key.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-schema-nested-nullable.test.v1:
+  class: evals.elsuite.basic.json_match:JsonMatch
+  args:
+    samples_jsonl: enterprise/schema_nested_nullable.jsonl

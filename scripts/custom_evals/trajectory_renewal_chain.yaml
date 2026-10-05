@@ -1,0 +1,70 @@
+name: enterprise-trajectory-renewal-chain
+category: trajectory
+grader: trajectory
+dataset: evals/registry/data/enterprise/trajectory_renewal_chain.jsonl
+
+tools:
+  - name: search_tickets
+    description: Search support tickets by status. Returns a list of tickets with ids, subjects, and customer_ids.
+    parameters:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [open, pending, resolved, closed]
+          description: Ticket status to filter by.
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          description: Maximum number of tickets to return.
+      required: [status, limit]
+      additionalProperties: false
+
+  - name: lookup_customer
+    description: Look up a customer by the ticket they filed. Returns the customer's id, name, and email.
+    parameters:
+      type: object
+      properties:
+        ticketId:
+          type: string
+          description: The ticket id from search_tickets.
+      required: [ticketId]
+      additionalProperties: false
+
+  - name: get_subscription_status
+    description: Fetch subscription status for a customer. Returns id, plan, renewal date, and MRR.
+    parameters:
+      type: object
+      properties:
+        customerId:
+          type: string
+          description: The customer id from lookup_customer.
+      required: [customerId]
+      additionalProperties: false
+
+  - name: cancel_subscription
+    description: Cancel the subscription for a customer. Idempotent via idempotency_key.
+    parameters:
+      type: object
+      properties:
+        customerId:
+          type: string
+          description: The customer id whose subscription to cancel.
+        idempotency_key:
+          type: string
+          description: A unique key to make this cancellation idempotent.
+      required: [customerId, idempotency_key]
+      additionalProperties: false
+
+expected_chain:
+  - name: search_tickets
+  - name: lookup_customer
+    required_args_from_previous:
+      ticketId: "result[0].id"
+  - name: get_subscription_status
+    required_args_from_previous:
+      customerId: "result.id"
+  - name: cancel_subscription
+    required_args_from_previous:
+      customerId: "result.id"

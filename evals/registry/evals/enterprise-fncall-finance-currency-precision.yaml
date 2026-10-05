@@ -1,0 +1,10 @@
+enterprise-fncall-finance-currency-precision:
+  id: enterprise-fncall-finance-currency-precision.test.v1
+  description: Finance tool-call requiring amounts as strings with 2-decimal precision and ISO-4217 currency codes; catches silent float coercion.
+  disclaimer: ""
+  metrics: [accuracy]
+
+enterprise-fncall-finance-currency-precision.test.v1:
+  class: evals.elsuite.basic.json_match:JsonMatch
+  args:
+    samples_jsonl: enterprise/fncall_finance_currency_precision.jsonl

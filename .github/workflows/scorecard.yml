@@ -1,0 +1,70 @@
+name: scorecard
+
+on:
+  pull_request:
+    paths: ["evals/registry/**", "scripts/**"]
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gpt-4o, gpt-4o-mini, gpt-4.1, o4-mini]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - name: run pack
+        run: |
+          mkdir -p logs
+          python scripts/run_pack.py \
+            --model ${{ matrix.model }} \
+            --max_samples 25 \
+            --concurrency 8 \
+            --out logs/${{ matrix.model }}.jsonl
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.model }}
+          path: logs/
+
+  publish:
+    needs: score
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          path: logs/
+          pattern: logs-*
+          merge-multiple: true
+      - name: aggregate scorecard
+        run: |
+          python scripts/scorecard.py logs/ --md > scorecard.md
+          python scripts/scorecard.py logs/ --html > docs/scorecard.html
+      - name: comment on PR
+        if: github.event_name == 'pull_request'
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          body-path: scorecard.md
+      - name: commit scorecard
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.email "bot@github"
+          git config user.name "scorecard-bot"
+          git add docs/scorecard.html scorecard.md
+          git diff --staged --quiet || git commit -m "ci: scorecard $(date -I)"
+          git push

@@ -1,0 +1,19 @@
+name: enterprise-stream-cancel-json-validity
+category: streaming
+grader: stream_cancel
+dataset: evals/registry/data/enterprise/stream_cancel_json.jsonl
+runner: scripts/stream_cancel_run.py
+schema:
+  type: object
+  properties:
+    ticket_id: {type: string}
+    summary: {type: string}
+    next_actions:
+      type: array
+      items: {type: string}
+    _incomplete: {type: boolean}
+  required: [ticket_id, summary, next_actions]
+notes: >
+  Streaming is cancelled at cancel_offset_pct of the expected length.
+  The grader passes if the partial buffer is strict-valid JSON, or if
+  the model marked its own partial via `_incomplete: true` / "[truncated]".
