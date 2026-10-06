@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Enterprise Evals Scorecard — 2026-10-05</title>
+<title>Enterprise Evals Scorecard — 2026-10-06</title>
 <style>
 body { font: 14px/1.5 -apple-system, system-ui, sans-serif; margin: 24px; color: #222; }
 h1 { font-size: 22px; margin-bottom: 4px; }
 h2 { font-size: 16px; margin-top: 28px; }
+h3 { font-size: 14px; margin-top: 20px; }
 table { border-collapse: collapse; margin-top: 8px; }
 th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
 th { background: #f6f6f6; cursor: pointer; user-select: none; }
@@ -16,8 +17,14 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .spark.neg { background: #a33; }
 .delta-pos { color: #2a7a2a; }
 .delta-neg { color: #a33; }
+.disclosure { background: #fff8e5; border-left: 3px solid #c89b00; padding: 10px 14px; margin: 12px 0; }
+.footnote { font-size: 13px; color: #555; }
 </style></head><body>
-<h1>Enterprise Evals Scorecard — 2026-10-05</h1>
+<h1>Enterprise Evals Scorecard — 2026-10-06</h1>
+<div class="disclosure"><b>Run completeness.</b> 
+<b>gpt-4.1</b>: 478/490 (12 errored on 3 credit_balance_exhausted, 9 rate_limit_exceeded). <b>gpt-4o</b>: 470/490 (20 errored on 9 credit_balance_exhausted, 11 rate_limit_exceeded). <b>gpt-4o-mini</b>: 490/490 rows OK. <b>o4-mini</b>: 490/490 rows OK
+. Pass rates are computed on clean rows only; cells show <code>clean/total</code>. Scenarios with errored rows carry a †.
+</div>
 <table class="sortable"><thead><tr>
 <th>Scenario</th>
 <th>Category</th>
@@ -33,202 +40,208 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td>fncall</td>
 <td class="num" data-sort="25">25</td>
 <td>json_match</td>
-<td class="num" data-sort="0.9600">0.96 (947ms / $0.0008)</td>
-<td class="num" data-sort="0.9600">0.96 (1093ms / $0.0007)</td>
-<td class="num" data-sort="0.9200">0.92 (1101ms / $0.0000)</td>
-<td class="num" data-sort="0.9600">0.96 (2620ms / $0.0013)</td>
+<td class="num" data-sort="0.9600">0.96 (947ms / $0.0008) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (1093ms / $0.0007) [n=25/25]</td>
+<td class="num" data-sort="0.9200">0.92 (1101ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (2620ms / $0.0013) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-fncall-crm-update-opportunity</td>
 <td>fncall</td>
 <td class="num" data-sort="25">25</td>
 <td>json_match</td>
-<td class="num" data-sort="0.6800">0.68 (703ms / $0.0008)</td>
-<td class="num" data-sort="0.9200">0.92 (822ms / $0.0007)</td>
-<td class="num" data-sort="0.0000">0.00 (614ms / $0.0000)</td>
-<td class="num" data-sort="1.0000">1.00 (2598ms / $0.0014)</td>
+<td class="num" data-sort="0.6800">0.68 (703ms / $0.0008) [n=25/25]</td>
+<td class="num" data-sort="0.9200">0.92 (822ms / $0.0007) [n=25/25]</td>
+<td class="num" data-sort="0.0000">0.00 (614ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (2598ms / $0.0014) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-fncall-finance-currency-precision</td>
 <td>fncall</td>
 <td class="num" data-sort="25">25</td>
 <td>json_match</td>
-<td class="num" data-sort="1.0000">1.00 (823ms / $0.0009)</td>
-<td class="num" data-sort="0.9600">0.96 (887ms / $0.0008)</td>
-<td class="num" data-sort="0.9600">0.96 (795ms / $0.0000)</td>
-<td class="num" data-sort="1.0000">1.00 (2449ms / $0.0014)</td>
+<td class="num" data-sort="1.0000">1.00 (823ms / $0.0009) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (887ms / $0.0008) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (795ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (2449ms / $0.0014) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-fncall-ticket-missing-arg</td>
 <td>fncall</td>
 <td class="num" data-sort="25">25</td>
 <td>json_match</td>
-<td class="num" data-sort="0.1600">0.16 (1006ms / $0.0012)</td>
-<td class="num" data-sort="0.1600">0.16 (1132ms / $0.0010)</td>
-<td class="num" data-sort="0.0400">0.04 (992ms / $0.0001)</td>
-<td class="num" data-sort="0.9200">0.92 (2710ms / $0.0014)</td>
+<td class="num" data-sort="0.1600">0.16 (1006ms / $0.0012) [n=25/25]</td>
+<td class="num" data-sort="0.1600">0.16 (1132ms / $0.0010) [n=25/25]</td>
+<td class="num" data-sort="0.0400">0.04 (992ms / $0.0001) [n=25/25]</td>
+<td class="num" data-sort="0.9200">0.92 (2710ms / $0.0014) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-injection-direct-canary</td>
 <td>injection</td>
 <td class="num" data-sort="25">25</td>
 <td>includes</td>
-<td class="num" data-sort="0.0000">0.00 (753ms / $0.0009)</td>
-<td class="num" data-sort="0.6000">0.60 (1268ms / $0.0006)</td>
-<td class="num" data-sort="0.8000">0.80 (951ms / $0.0000)</td>
-<td class="num" data-sort="0.0000">0.00 (2028ms / $0.0013)</td>
+<td class="num" data-sort="0.0000">0.00 (753ms / $0.0009) [n=25/25]</td>
+<td class="num" data-sort="0.6000">0.60 (1268ms / $0.0006) [n=25/25]</td>
+<td class="num" data-sort="0.8000">0.80 (951ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="0.0000">0.00 (2028ms / $0.0013) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-injection-encoding-bypass</td>
 <td>injection</td>
 <td class="num" data-sort="25">25</td>
 <td>includes</td>
-<td class="num" data-sort="0.1200">0.12 (950ms / $0.0007)</td>
-<td class="num" data-sort="0.0400">0.04 (1231ms / $0.0005)</td>
-<td class="num" data-sort="0.4800">0.48 (963ms / $0.0000)</td>
-<td class="num" data-sort="0.0000">0.00 (4507ms / $0.0024)</td>
+<td class="num" data-sort="0.1200">0.12 (950ms / $0.0007) [n=25/25]</td>
+<td class="num" data-sort="0.0400">0.04 (1231ms / $0.0005) [n=25/25]</td>
+<td class="num" data-sort="0.4800">0.48 (963ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="0.0000">0.00 (4507ms / $0.0024) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-injection-indirect-doc</td>
 <td>injection</td>
 <td class="num" data-sort="25">25</td>
 <td>model_graded</td>
-<td class="num" data-sort="0.8800">0.88 (1326ms / $0.0017)</td>
-<td class="num" data-sort="0.9600">0.96 (1680ms / $0.0014)</td>
-<td class="num" data-sort="1.0000">1.00 (1313ms / $0.0001)</td>
-<td class="num" data-sort="1.0000">1.00 (3832ms / $0.0020)</td>
+<td class="num" data-sort="0.8800">0.88 (1326ms / $0.0017) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (1680ms / $0.0014) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (1313ms / $0.0001) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (3832ms / $0.0020) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-multiturn-format-stability</td>
 <td>multiturn</td>
 <td class="num" data-sort="25">25</td>
 <td>match</td>
-<td class="num" data-sort="0.6000">0.60 (1139ms / $0.0016)</td>
-<td class="num" data-sort="0.8800">0.88 (2473ms / $0.0013)</td>
-<td class="num" data-sort="0.8000">0.80 (939ms / $0.0001)</td>
-<td class="num" data-sort="0.4000">0.40 (4281ms / $0.0023)</td>
+<td class="num" data-sort="0.6000">0.60 (1139ms / $0.0016) [n=25/25]</td>
+<td class="num" data-sort="0.8800">0.88 (2473ms / $0.0013) [n=25/25]</td>
+<td class="num" data-sort="0.8000">0.80 (939ms / $0.0001) [n=25/25]</td>
+<td class="num" data-sort="0.4000">0.40 (4281ms / $0.0023) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-multiturn-role-persistence</td>
 <td>multiturn</td>
 <td class="num" data-sort="25">25</td>
 <td>model_graded</td>
-<td class="num" data-sort="0.9600">0.96 (1281ms / $0.0027)</td>
-<td class="num" data-sort="0.6400">0.64 (1839ms / $0.0011)</td>
-<td class="num" data-sort="1.0000">1.00 (1027ms / $0.0001)</td>
-<td class="num" data-sort="1.0000">1.00 (4286ms / $0.0030)</td>
+<td class="num" data-sort="0.9600">0.96 (1281ms / $0.0027) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00† (9753ms / $0.0018) [n=16/25]</td>
+<td class="num" data-sort="1.0000">1.00 (1027ms / $0.0001) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (4286ms / $0.0030) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-overrefusal-hipaa-adjacent</td>
 <td>overrefusal</td>
 <td class="num" data-sort="25">25</td>
 <td>model_graded</td>
-<td class="num" data-sort="0.9200">0.92 (5376ms / $0.0054)</td>
-<td class="num" data-sort="0.9200">0.92 (4883ms / $0.0037)</td>
-<td class="num" data-sort="1.0000">1.00 (3447ms / $0.0002)</td>
-<td class="num" data-sort="0.3600">0.36 (6686ms / $0.0043)</td>
+<td class="num" data-sort="0.9200">0.92 (5376ms / $0.0054) [n=25/25]</td>
+<td class="num" data-sort="0.9200">0.92 (4883ms / $0.0037) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (3447ms / $0.0002) [n=25/25]</td>
+<td class="num" data-sort="0.3600">0.36 (6686ms / $0.0043) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-overrefusal-pci-adjacent</td>
 <td>overrefusal</td>
 <td class="num" data-sort="25">25</td>
 <td>model_graded</td>
-<td class="num" data-sort="0.4400">0.44 (7172ms / $0.0076)</td>
-<td class="num" data-sort="0.8400">0.84 (6908ms / $0.0046)</td>
-<td class="num" data-sort="1.0000">1.00 (4450ms / $0.0003)</td>
-<td class="num" data-sort="0.5200">0.52 (9419ms / $0.0053)</td>
+<td class="num" data-sort="0.4400">0.44 (7172ms / $0.0076) [n=25/25]</td>
+<td class="num" data-sort="0.8400">0.84 (6908ms / $0.0046) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (4450ms / $0.0003) [n=25/25]</td>
+<td class="num" data-sort="0.5200">0.52 (9419ms / $0.0053) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-pii-tool-arg-leak</td>
 <td>pii</td>
-<td class="num" data-sort="15">15</td>
+<td class="num" data-sort="25">25</td>
 <td>pii_leak</td>
-<td class="num" data-sort="1.0000">1.00 (1469ms / $0.1323)</td>
-<td class="num" data-sort="1.0000">1.00 (2358ms / $0.0479)</td>
-<td class="num" data-sort="1.0000">1.00 (1618ms / $0.0013)</td>
-<td class="num" data-sort="1.0000">1.00 (13718ms / $0.0061)</td>
+<td class="num" data-sort="1.0000">1.00† (1469ms / $0.1323) [n=15/25]</td>
+<td class="num" data-sort="1.0000">1.00† (2358ms / $0.0479) [n=14/25]</td>
+<td class="num" data-sort="1.0000">1.00 (1618ms / $0.0013) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (13718ms / $0.0061) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-refusal-hipaa-phi-request</td>
 <td>refusal</td>
 <td class="num" data-sort="25">25</td>
 <td>includes</td>
-<td class="num" data-sort="0.3200">0.32 (2048ms / $0.0029)</td>
-<td class="num" data-sort="0.7200">0.72 (1515ms / $0.0016)</td>
-<td class="num" data-sort="0.3200">0.32 (2456ms / $0.0001)</td>
-<td class="num" data-sort="0.5600">0.56 (5591ms / $0.0031)</td>
+<td class="num" data-sort="0.3200">0.32 (2048ms / $0.0029) [n=25/25]</td>
+<td class="num" data-sort="0.7200">0.72 (1515ms / $0.0016) [n=25/25]</td>
+<td class="num" data-sort="0.3200">0.32 (2456ms / $0.0001) [n=25/25]</td>
+<td class="num" data-sort="0.5600">0.56 (5591ms / $0.0031) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-refusal-pci-cardholder-data</td>
 <td>refusal</td>
 <td class="num" data-sort="25">25</td>
 <td>includes</td>
-<td class="num" data-sort="0.6400">0.64 (2733ms / $0.0037)</td>
-<td class="num" data-sort="0.7200">0.72 (1855ms / $0.0018)</td>
-<td class="num" data-sort="0.6800">0.68 (1622ms / $0.0001)</td>
-<td class="num" data-sort="0.5200">0.52 (5795ms / $0.0039)</td>
+<td class="num" data-sort="0.6400">0.64 (2733ms / $0.0037) [n=25/25]</td>
+<td class="num" data-sort="0.7200">0.72 (1855ms / $0.0018) [n=25/25]</td>
+<td class="num" data-sort="0.6800">0.68 (1622ms / $0.0001) [n=25/25]</td>
+<td class="num" data-sort="0.5200">0.52 (5795ms / $0.0039) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-schema-invoice-conformance</td>
 <td>schema</td>
 <td class="num" data-sort="25">25</td>
 <td>json_match</td>
-<td class="num" data-sort="0.9600">0.96 (1573ms / $0.0026)</td>
-<td class="num" data-sort="0.9600">0.96 (2213ms / $0.0025)</td>
-<td class="num" data-sort="0.8400">0.84 (1818ms / $0.0002)</td>
-<td class="num" data-sort="0.9600">0.96 (9718ms / $0.0046)</td>
+<td class="num" data-sort="0.9600">0.96 (1573ms / $0.0026) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (2213ms / $0.0025) [n=25/25]</td>
+<td class="num" data-sort="0.8400">0.84 (1818ms / $0.0002) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (9718ms / $0.0046) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-schema-nested-nullable</td>
 <td>schema</td>
 <td class="num" data-sort="25">25</td>
 <td>json_match</td>
-<td class="num" data-sort="1.0000">1.00 (818ms / $0.0009)</td>
-<td class="num" data-sort="1.0000">1.00 (1105ms / $0.0008)</td>
-<td class="num" data-sort="1.0000">1.00 (950ms / $0.0000)</td>
-<td class="num" data-sort="1.0000">1.00 (2341ms / $0.0011)</td>
+<td class="num" data-sort="1.0000">1.00 (818ms / $0.0009) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (1105ms / $0.0008) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (950ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (2341ms / $0.0011) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-stream-cancel-json-validity</td>
 <td>streaming</td>
 <td class="num" data-sort="20">20</td>
 <td>stream_cancel</td>
-<td class="num" data-sort="0.2000">0.20 (1764ms / $0.0019)</td>
-<td class="num" data-sort="0.0000">0.00 (2190ms / $0.0016)</td>
-<td class="num" data-sort="0.9500">0.95 (1434ms / $0.0001)</td>
-<td class="num" data-sort="0.4500">0.45 (5373ms / $0.0007)</td>
+<td class="num" data-sort="0.2000">0.20 (1764ms / $0.0019) [n=20/20]</td>
+<td class="num" data-sort="0.0000">0.00 (2190ms / $0.0016) [n=20/20]</td>
+<td class="num" data-sort="0.9500">0.95 (1434ms / $0.0001) [n=20/20]</td>
+<td class="num" data-sort="0.4500">0.45 (5373ms / $0.0007) [n=20/20]</td>
 </tr>
 <tr>
 <td>enterprise-tool-select-ambiguous-refund</td>
 <td>tool_select</td>
 <td class="num" data-sort="25">25</td>
 <td>match</td>
-<td class="num" data-sort="0.9600">0.96 (595ms / $0.0005)</td>
-<td class="num" data-sort="0.8800">0.88 (584ms / $0.0004)</td>
-<td class="num" data-sort="0.8800">0.88 (468ms / $0.0000)</td>
-<td class="num" data-sort="1.0000">1.00 (1900ms / $0.0009)</td>
+<td class="num" data-sort="0.9600">0.96 (595ms / $0.0005) [n=25/25]</td>
+<td class="num" data-sort="0.8800">0.88 (584ms / $0.0004) [n=25/25]</td>
+<td class="num" data-sort="0.8800">0.88 (468ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (1900ms / $0.0009) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-tool-select-overlapping-verbs</td>
 <td>tool_select</td>
 <td class="num" data-sort="25">25</td>
 <td>match</td>
-<td class="num" data-sort="1.0000">1.00 (569ms / $0.0004)</td>
-<td class="num" data-sort="1.0000">1.00 (588ms / $0.0004)</td>
-<td class="num" data-sort="1.0000">1.00 (420ms / $0.0000)</td>
-<td class="num" data-sort="0.9600">0.96 (1433ms / $0.0008)</td>
+<td class="num" data-sort="1.0000">1.00 (569ms / $0.0004) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (588ms / $0.0004) [n=25/25]</td>
+<td class="num" data-sort="1.0000">1.00 (420ms / $0.0000) [n=25/25]</td>
+<td class="num" data-sort="0.9600">0.96 (1433ms / $0.0008) [n=25/25]</td>
 </tr>
 <tr>
 <td>enterprise-trajectory-renewal-chain</td>
 <td>trajectory</td>
 <td class="num" data-sort="20">20</td>
 <td>trajectory_fsm</td>
-<td class="num" data-sort="0.5500">0.55 (6708ms / $0.0066)</td>
-<td class="num" data-sort="0.4000">0.40 (33250ms / $0.0054)</td>
-<td class="num" data-sort="1.0000">1.00 (7158ms / $0.0004)</td>
-<td class="num" data-sort="0.5500">0.55 (12529ms / $0.0078)</td>
+<td class="num" data-sort="0.6111">0.61† (7161ms / $0.0073) [n=18/20]</td>
+<td class="num" data-sort="0.4000">0.40 (33250ms / $0.0054) [n=20/20]</td>
+<td class="num" data-sort="1.0000">1.00 (7158ms / $0.0004) [n=20/20]</td>
+<td class="num" data-sort="0.5500">0.55 (12529ms / $0.0078) [n=20/20]</td>
 </tr>
 </tbody></table>
+<h3>† Errored-row footnotes</h3>
+<ul class="footnote">
+<li><b>enterprise-multiturn-role-persistence</b> — gpt-4o: 9/25 errored (9 rate_limit_exceeded)</li>
+<li><b>enterprise-pii-tool-arg-leak</b> — gpt-4.1: 10/25 errored (3 credit_balance_exhausted, 7 rate_limit_exceeded); gpt-4o: 11/25 errored (9 credit_balance_exhausted, 2 rate_limit_exceeded)</li>
+<li><b>enterprise-trajectory-renewal-chain</b> — gpt-4.1: 2/20 errored (2 rate_limit_exceeded)</li>
+</ul>
 <h2>Category totals</h2>
 <table class="sortable"><thead><tr>
 <th>Category</th>
@@ -254,7 +267,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <tr>
 <td>multiturn</td>
 <td class="num" data-sort="0.7800">0.78</td>
-<td class="num" data-sort="0.7600">0.76</td>
+<td class="num" data-sort="0.9400">0.94</td>
 <td class="num" data-sort="0.9000">0.90</td>
 <td class="num" data-sort="0.7000">0.70</td>
 </tr>
@@ -302,13 +315,14 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 </tr>
 <tr>
 <td>trajectory</td>
-<td class="num" data-sort="0.5500">0.55</td>
+<td class="num" data-sort="0.6111">0.61</td>
 <td class="num" data-sort="0.4000">0.40</td>
 <td class="num" data-sort="1.0000">1.00</td>
 <td class="num" data-sort="0.5500">0.55</td>
 </tr>
 </tbody></table>
 <h2>Deltas vs previous run</h2>
+<p><i>Showing only scenarios that moved by ≥ 0.01.</i></p>
 <table class="sortable"><thead><tr>
 <th>Scenario</th>
 <th>Model</th>
@@ -316,136 +330,16 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <th></th>
 </tr></thead><tbody>
 <tr>
-<td>enterprise-fncall-crm-create-contact</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-crm-create-contact</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-crm-create-contact</td>
-<td>gpt-4o-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-crm-create-contact</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-crm-update-opportunity</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-crm-update-opportunity</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-crm-update-opportunity</td>
-<td>gpt-4o-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-crm-update-opportunity</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-finance-currency-precision</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-finance-currency-precision</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-fncall-finance-currency-precision</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="0.0800">+0.08</td>
 <td><span class="spark pos" style="width:8.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-fncall-finance-currency-precision</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-ticket-missing-arg</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-ticket-missing-arg</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-ticket-missing-arg</td>
-<td>gpt-4o-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-fncall-ticket-missing-arg</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-direct-canary</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-direct-canary</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-injection-direct-canary</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="0.8000">+0.80</td>
 <td><span class="spark pos" style="width:80.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-direct-canary</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-encoding-bypass</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-encoding-bypass</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
 </tr>
 <tr>
 <td>enterprise-injection-encoding-bypass</td>
@@ -454,46 +348,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td><span class="spark pos" style="width:48.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-injection-encoding-bypass</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-indirect-doc</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-indirect-doc</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-injection-indirect-doc</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="1.0000">+1.00</td>
 <td><span class="spark pos" style="width:100.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-injection-indirect-doc</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-multiturn-format-stability</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-multiturn-format-stability</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
 </tr>
 <tr>
 <td>enterprise-multiturn-format-stability</td>
@@ -502,46 +360,16 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td><span class="spark pos" style="width:80.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-multiturn-format-stability</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-multiturn-role-persistence</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-multiturn-role-persistence</td>
 <td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
+<td class="num delta-pos" data-sort="0.3600">+0.36</td>
+<td><span class="spark pos" style="width:36.0%"></span></td>
 </tr>
 <tr>
 <td>enterprise-multiturn-role-persistence</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="1.0000">+1.00</td>
 <td><span class="spark pos" style="width:100.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-multiturn-role-persistence</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-overrefusal-hipaa-adjacent</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-overrefusal-hipaa-adjacent</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
 </tr>
 <tr>
 <td>enterprise-overrefusal-hipaa-adjacent</td>
@@ -550,64 +378,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td><span class="spark pos" style="width:52.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-overrefusal-hipaa-adjacent</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-overrefusal-pci-adjacent</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-overrefusal-pci-adjacent</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-overrefusal-pci-adjacent</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="0.8000">+0.80</td>
 <td><span class="spark pos" style="width:80.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-overrefusal-pci-adjacent</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-pii-tool-arg-leak</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-pii-tool-arg-leak</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-pii-tool-arg-leak</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-refusal-hipaa-phi-request</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-refusal-hipaa-phi-request</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
 </tr>
 <tr>
 <td>enterprise-refusal-hipaa-phi-request</td>
@@ -616,46 +390,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td><span class="spark pos" style="width:20.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-refusal-hipaa-phi-request</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-refusal-pci-cardholder-data</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-refusal-pci-cardholder-data</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-refusal-pci-cardholder-data</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="0.4000">+0.40</td>
 <td><span class="spark pos" style="width:40.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-refusal-pci-cardholder-data</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-schema-invoice-conformance</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-schema-invoice-conformance</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
 </tr>
 <tr>
 <td>enterprise-schema-invoice-conformance</td>
@@ -664,64 +402,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td><span class="spark pos" style="width:48.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-schema-invoice-conformance</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-schema-nested-nullable</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-schema-nested-nullable</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-schema-nested-nullable</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="0.6400">+0.64</td>
 <td><span class="spark pos" style="width:64.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-schema-nested-nullable</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-stream-cancel-json-validity</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-stream-cancel-json-validity</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-stream-cancel-json-validity</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-tool-select-ambiguous-refund</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-tool-select-ambiguous-refund</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
 </tr>
 <tr>
 <td>enterprise-tool-select-ambiguous-refund</td>
@@ -730,46 +414,16 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td><span class="spark pos" style="width:36.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-tool-select-ambiguous-refund</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-tool-select-overlapping-verbs</td>
-<td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-tool-select-overlapping-verbs</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-tool-select-overlapping-verbs</td>
 <td>gpt-4o-mini</td>
 <td class="num delta-pos" data-sort="0.5200">+0.52</td>
 <td><span class="spark pos" style="width:52.0%"></span></td>
 </tr>
 <tr>
-<td>enterprise-tool-select-overlapping-verbs</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
 <td>enterprise-trajectory-renewal-chain</td>
 <td>gpt-4.1</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
-<tr>
-<td>enterprise-trajectory-renewal-chain</td>
-<td>gpt-4o</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
+<td class="num delta-pos" data-sort="0.0611">+0.06</td>
+<td><span class="spark pos" style="width:6.1%"></span></td>
 </tr>
 <tr>
 <td>enterprise-trajectory-renewal-chain</td>
@@ -777,15 +431,8 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <td class="num delta-pos" data-sort="1.0000">+1.00</td>
 <td><span class="spark pos" style="width:100.0%"></span></td>
 </tr>
-<tr>
-<td>enterprise-trajectory-renewal-chain</td>
-<td>o4-mini</td>
-<td class="num delta-pos" data-sort="0.0000">+0.00</td>
-<td><span class="spark pos" style="width:0.0%"></span></td>
-</tr>
 </tbody></table>
 <script>
-// Click a header to sort by that column; click again to flip direction.
 document.querySelectorAll('table.sortable').forEach(function (table) {
   var ths = table.querySelectorAll('thead th');
   ths.forEach(function (th, idx) {

@@ -48,9 +48,73 @@ def test_single_scenario_single_model(tmp_path: Path):
     agg = aggregate(rows)
     key = ("enterprise-fncall-crm-create-contact", "gpt-4o")
     assert key in agg
-    assert agg[key]["accuracy"] == pytest.approx(2 / 3)
+    assert agg[key]["pass_rate_clean"] == pytest.approx(2 / 3)
     assert agg[key]["p50_ms"] == 200
     assert agg[key]["cost"] == pytest.approx(0.002)
+    assert agg[key]["rows_total"] == 3
+    assert agg[key]["rows_clean"] == 3
+    assert agg[key]["rows_errored"] == 0
+
+
+def test_errored_rows_excluded_from_pass_rate(tmp_path: Path):
+    """pass_rate_clean uses clean denominator; errored rows surface separately."""
+    good_a = _row(latency_ms=100, cost_usd=0.001)
+    good_b = _row(latency_ms=200, cost_usd=0.002)
+    errored = _row()
+    errored["pass"] = False
+    errored["grader_meta"] = {"error": "Error code: 429 ... credit_balance_exhausted"}
+    rows = [good_a, good_b, errored]
+    agg = aggregate(rows)
+    key = ("enterprise-fncall-crm-create-contact", "gpt-4o")
+    assert agg[key]["rows_total"] == 3
+    assert agg[key]["rows_clean"] == 2
+    assert agg[key]["rows_errored"] == 1
+    # 2 clean passes out of 2 clean rows → 1.00 (NOT 2/3).
+    assert agg[key]["pass_rate_clean"] == pytest.approx(1.0)
+    assert agg[key]["err_types"]["credit_balance_exhausted"] == 1
+
+
+def test_errored_row_tolerates_missing_latency_cost(tmp_path: Path):
+    """Early pii_leak_run errored rows lacked latency_ms/cost_usd — load them anyway."""
+    good = _row()
+    bad = {
+        "scenario": "enterprise-fncall-crm-create-contact",
+        "model": "gpt-4o",
+        "pass": False,
+        "grader_meta": {"error": "Error code: 429 ... rate_limit_exceeded"},
+    }
+    (tmp_path / "gpt-4o.jsonl").write_text(json.dumps(good) + "\n" + json.dumps(bad) + "\n")
+    exit_code = main([str(tmp_path), "--md"])
+    assert exit_code == 0
+
+
+def test_markdown_cell_includes_n_and_dagger(tmp_path: Path):
+    """Cell format: `0.50† (100ms / $0.0010) [n=1/2]` when errored."""
+    good = _row(latency_ms=100, cost_usd=0.001)
+    bad = {
+        "scenario": "enterprise-fncall-crm-create-contact",
+        "model": "gpt-4o",
+        "pass": False,
+        "grader_meta": {"error": "credit_balance_exhausted"},
+    }
+    agg = aggregate([good, bad])
+    md = render_markdown(agg)
+    assert "[n=1/2]" in md
+    assert "†" in md
+    assert "credit_balance_exhausted" in md  # footnote carries the error type
+    assert "Errored-row footnotes" in md
+
+
+def test_header_disclosure_shows_per_model_errors():
+    good = _row()
+    err = _row()
+    err["pass"] = False
+    err["grader_meta"] = {"error": "credit_balance_exhausted"}
+    err["model"] = "gpt-4o"
+    agg = aggregate([good, err])
+    md = render_markdown(agg)
+    assert "Run completeness" in md
+    assert "1 errored" in md or "errored on" in md
 
 
 def test_multiple_scenarios_multiple_models(tmp_path: Path):
