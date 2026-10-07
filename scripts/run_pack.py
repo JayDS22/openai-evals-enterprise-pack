@@ -71,9 +71,7 @@ GRADER_SHORT = {
 }
 
 
-def _is_reasoning(model: str) -> bool:
-    """o1/o3/o4-* are reasoning models that reject max_tokens + non-default temperature."""
-    return model.split("-")[0] in {"o1", "o3", "o4"}
+from scripts.model_utils import is_reasoning as _is_reasoning  # shared; see scripts/model_utils.py
 
 
 # Retry only on transient server/rate-limit issues; do NOT retry on 4xx logic errors.

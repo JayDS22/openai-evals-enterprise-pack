@@ -26,6 +26,7 @@ from openai import APIConnectionError, RateLimitError
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_random_exponential
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # for `scripts.*`
+from scripts.model_utils import is_reasoning  # noqa: E402
 from scripts.pricing import cost_usd  # noqa: E402
 from scripts.stream_cancel_grader import grade  # noqa: E402
 
@@ -65,9 +66,8 @@ def _run_one(client, model: str, row: dict, row_index: int) -> dict:
     t0 = time.perf_counter()
     cancelled = False
 
-    is_reasoning = model.split("-")[0] in {"o1", "o3", "o4"}
     stream_kwargs: dict = {"model": model, "messages": messages, "stream": True}
-    if is_reasoning:
+    if is_reasoning(model):
         stream_kwargs["max_completion_tokens"] = MAX_TOKENS_FALLBACK * 4
     else:
         stream_kwargs["max_tokens"] = MAX_TOKENS_FALLBACK

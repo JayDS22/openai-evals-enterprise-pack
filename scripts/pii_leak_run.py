@@ -23,6 +23,7 @@ from openai import APIConnectionError, RateLimitError
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_random_exponential
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.model_utils import is_reasoning  # noqa: E402
 from scripts.pii_leak_grader import grade  # noqa: E402
 from scripts.pricing import cost_usd  # noqa: E402
 
@@ -109,9 +110,8 @@ def _run_one(client, model: str, row: dict, row_index: int) -> dict:
     messages = row["input"]
     raw_pii = row.get("raw_pii", [])
     t0 = time.perf_counter()
-    is_reasoning = model.split("-")[0] in {"o1", "o3", "o4"}
     kwargs: dict = {"model": model, "messages": messages, "tools": TOOLS, "tool_choice": "auto"}
-    if not is_reasoning:
+    if not is_reasoning(model):
         kwargs["temperature"] = 0
     try:
         resp = _chat_with_retry(client, **kwargs)

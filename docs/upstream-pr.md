@@ -1,4 +1,10 @@
-# Upstream PR plan — 2 scenarios to `openai/openai-cookbook`
+# Upstream PR — 2 scenarios to `openai/openai-cookbook`
+
+## Status: live
+
+The PR is open at **<https://github.com/openai/openai-cookbook/pull/3172>**. One Jupyter notebook at `examples/evaluation/Enterprise_eval_patterns.ipynb` plus a `registry.yaml` entry. 13 cells, 2 Mermaid diagrams (FSM state transitions + refusal calibration quadrant), real JSON Schema tool parameters, 4 embedded self-checks. 14-day SLA from open-date, close politely on day 14 if no reviewer response.
+
+The rest of this doc is the original rationale that produced the PR shape.
 
 ## Why cookbook, not `openai/evals`
 
@@ -16,7 +22,7 @@ These two are self-contained: no external corpora, no fine-tuned judges, no besp
 
 ## What the PR looks like
 
-A single Jupyter notebook, titled "Enterprise eval design: trajectory grading and paired refusal calibration." Not a drop-in library, not a registry contribution. Prose + runnable cells + the two grader implementations inlined.
+A single Jupyter notebook, titled "Two evaluation patterns for enterprise LLM apps: trajectory FSM and paired refusal calibration." Not a drop-in library, not a registry contribution. Prose + runnable cells + the two grader implementations inlined.
 
 Structure:
 1. Why enterprise evals fail LLM-as-judge (one paragraph).
