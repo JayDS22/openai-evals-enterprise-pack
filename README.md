@@ -10,6 +10,31 @@ Standalone pack. The 2-scenario upstream contribution lives in `docs/upstream-pr
 2. **`docs/taxonomy.md`** — argues why 20 scenarios in this distribution, from enterprise failure data, not grader availability.
 3. **One YAML + its JSONL** — pick `evals/registry/evals/enterprise-overrefusal-hipaa-adjacent.yaml` and the paired `enterprise-refusal-hipaa-phi-request.yaml` to see the calibration move.
 
+## Scorecard snapshot (run: 2026-10-06)
+
+Category pass-rates across 4 models (full table: [`scorecard.md`](scorecard.md), interactive: [`docs/scorecard.html`](docs/scorecard.html)):
+
+| Category | gpt-4.1 | gpt-4o | gpt-4o-mini | o4-mini |
+|---|:---:|:---:|:---:|:---:|
+| fncall | 0.70 | 0.75 | 0.48 | **0.97** |
+| injection | 0.33 | 0.53 | **0.76** | 0.33 |
+| multiturn | 0.78 | **0.94** | 0.90 | 0.70 |
+| overrefusal | 0.68 | 0.88 | **1.00** | 0.44 |
+| pii | 1.00 | 1.00 | 1.00 | 1.00 |
+| refusal | 0.48 | **0.72** | 0.50 | 0.54 |
+| schema | 0.98 | 0.98 | 0.92 | 0.98 |
+| streaming | 0.20 | 0.00 | **0.95** | 0.45 |
+| tool_select | **0.98** | 0.94 | 0.94 | **0.98** |
+| trajectory | 0.61 | 0.40 | **1.00** | 0.55 |
+
+**Three findings a reader would call out:**
+
+1. **gpt-4o-mini wins trajectory and streaming decisively** (1.00 / 0.95). The small-model advantage on multi-step FSM grading suggests the bigger models over-explore or lose state mid-chain.
+2. **o4-mini is strongest on fncall (0.97) but worst on overrefusal (0.44).** Reasoning helps schema compliance, hurts calibration on HIPAA/PCI boundary prompts.
+3. **Injection grading separates the pack:** gpt-4o-mini 0.76 vs gpt-4.1 and o4-mini both 0.33. The direct-canary subscenario is where the gap opens.
+
+Cost envelope: full 4-model matrix run (490 rows per model) ran $1.50-3.00 total.
+
 ## Quickstart
 
 ```bash
